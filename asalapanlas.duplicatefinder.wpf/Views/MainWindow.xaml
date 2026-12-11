@@ -1,0 +1,221 @@
+<Window x:Class="Asalapanlas.DuplicateFinder.Wpf.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:conv="clr-namespace:Asalapanlas.DuplicateFinder.Wpf.Converters"
+        xmlns:shared="clr-namespace:Asalapanlas.DuplicateFinder.Shared.Models;assembly=asalapanlas.duplicatefinder.shared"
+        xmlns:vmgroup="clr-namespace:Asalapanlas.DuplicateFinder.Wpf.ViewModels"
+        Title="ASalapanlas DuplicateFinder"
+        Width="1100" Height="740" MinWidth="860" MinHeight="600"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVisibility" />
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />  <!-- 0: header -->
+            <RowDefinition Height="Auto" />  <!-- 1: scan configuration -->
+            <RowDefinition Height="Auto" />  <!-- 2: error banner -->
+            <RowDefinition Height="Auto" />  <!-- 3: summary cards -->
+            <RowDefinition Height="*" />     <!-- 4: results -->
+            <RowDefinition Height="Auto" />  <!-- 5: status bar -->
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,16">
+            <CheckBox DockPanel.Dock="Right" IsChecked="{Binding IsDarkTheme}" VerticalAlignment="Center" Content="Dark theme" />
+            <StackPanel>
+                <TextBlock Text="ASalapanlas DuplicateFinder" FontSize="24" FontWeight="SemiBold" />
+                <TextBlock Text="Find and Manage Duplicate Files" Style="{StaticResource MutedText}" FontSize="13" />
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Scan configuration -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Source Folder" VerticalAlignment="Center" Margin="0,0,12,10" />
+                <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding SourceFolder, UpdateSourceTrigger=PropertyChanged}"
+                         Padding="8,6" Margin="0,0,10,10" IsEnabled="{Binding CanEditInputs}" />
+                <Button Grid.Row="0" Grid.Column="2" Content="Browse..." Style="{StaticResource SecondaryButton}"
+                        Command="{Binding BrowseFolderCommand}" Margin="0,0,0,10" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Output JSON File" VerticalAlignment="Center" Margin="0,0,12,10" />
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding OutputFilePath, UpdateSourceTrigger=PropertyChanged}"
+                         Padding="8,6" Margin="0,0,10,10" IsEnabled="{Binding CanEditInputs}" />
+                <Button Grid.Row="1" Grid.Column="2" Content="Browse..." Style="{StaticResource SecondaryButton}"
+                        Command="{Binding BrowseOutputCommand}" Margin="0,0,0,10" />
+
+                <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Left">
+                    <Button Content="Scan" Style="{StaticResource PrimaryButton}" Width="110"
+                            Command="{Binding ScanCommand}" Margin="0,0,10,0" />
+                    <Button Content="Cancel" Style="{StaticResource SecondaryButton}" Width="110"
+                            Command="{Binding CancelCommand}" Margin="0,0,10,0" />
+                    <Button Content="Reset" Style="{StaticResource SecondaryButton}" Width="110"
+                            Command="{Binding ResetCommand}" Margin="0,0,10,0" />
+                    <Button Content="Load Previous Result" Style="{StaticResource SecondaryButton}"
+                            Command="{Binding LoadPreviousCommand}" Padding="14,7" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Error banner -->
+        <Border Grid.Row="2" Background="{DynamicResource ErrorBackgroundBrush}" BorderBrush="{DynamicResource ErrorBorderBrush}"
+                BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,0,0,16"
+                Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource DangerBrush}" TextWrapping="Wrap" />
+        </Border>
+
+        <!-- Summary cards -->
+        <Grid Grid.Row="3" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="Total Files Scanned" Style="{StaticResource MutedText}" />
+                    <TextBlock Text="{Binding TotalFiles, StringFormat={}{0:N0}}" FontSize="22" FontWeight="SemiBold" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource CardStyle}" Margin="8,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="Duplicate Groups" Style="{StaticResource MutedText}" />
+                    <TextBlock Text="{Binding DuplicateGroups, StringFormat={}{0:N0}}" FontSize="22" FontWeight="SemiBold" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource CardStyle}" Margin="8,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="Duplicate Files" Style="{StaticResource MutedText}" />
+                    <TextBlock Text="{Binding DuplicateFiles, StringFormat={}{0:N0}}" FontSize="22" FontWeight="SemiBold" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="3" Style="{StaticResource CardStyle}" Margin="8,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="Unreadable Items" Style="{StaticResource MutedText}" />
+                    <TextBlock Text="{Binding UnreadableItems, StringFormat={}{0:N0}}" FontSize="22" FontWeight="SemiBold" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="4" Style="{StaticResource CardStyle}" Margin="8,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Scan Duration" Style="{StaticResource MutedText}" />
+                    <TextBlock Text="{Binding ScanDuration}" FontSize="22" FontWeight="SemiBold" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Results -->
+        <Border Grid.Row="4" Style="{StaticResource CardStyle}">
+            <DockPanel>
+                <!-- Title row -->
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                        <TextBlock Text="Duplicate Results" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,16,0" />
+                        <TextBlock Text="{Binding SourceLabel}" Style="{StaticResource MutedText}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- Toolbar: Expand All, Collapse All, search, and extension filter on one line, left-aligned -->
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+                    <Button Content="Expand All" Style="{StaticResource SecondaryButton}" Click="ExpandAll_Click" Padding="12,5" Margin="0,0,8,0" />
+                    <Button Content="Collapse All" Style="{StaticResource SecondaryButton}" Click="CollapseAll_Click" Padding="12,5" Margin="0,0,12,0" />
+                    <TextBox Width="260" Padding="8,5" Margin="0,0,12,0"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="Search by file name or path" />
+                    <ComboBox Width="140" ItemsSource="{Binding ExtensionFilters}" SelectedItem="{Binding SelectedExtension}" />
+                </StackPanel>
+
+                <!-- Column header: fixed above the tree, so it does not scroll. Widths match the file row template. -->
+                <Border DockPanel.Dock="Top" Margin="40,0,0,6" Padding="0,0,0,6" BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="0,0,0,1">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="300" />
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="80" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Name" FontWeight="SemiBold" Style="{StaticResource MutedText}" Margin="0,0,12,0" />
+                        <TextBlock Grid.Column="1" Text="Size" FontWeight="SemiBold" Style="{StaticResource MutedText}" TextAlignment="Right" Margin="0,0,12,0" />
+                        <TextBlock Grid.Column="2" Text="Type" FontWeight="SemiBold" Style="{StaticResource MutedText}" HorizontalAlignment="Center" Margin="0,0,12,0" />
+                        <TextBlock Grid.Column="3" Text="Location" FontWeight="SemiBold" Style="{StaticResource MutedText}" />
+                    </Grid>
+                </Border>
+
+                                <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8" Style="{StaticResource MutedText}"
+                           Text="No duplicate files found." Visibility="{Binding ShowNoDuplicates, Converter={StaticResource BoolToVisibility}}" />
+
+                <TreeView x:Name="ResultTree" ItemsSource="{Binding Categories}" BorderThickness="0" Background="Transparent"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                    <TreeView.ItemTemplate>
+                        <!-- Level 1: category header (By Name / By Size / By Exact), bold with its own color. -->
+                        <HierarchicalDataTemplate ItemsSource="{Binding Groups}">
+                            <Border Background="{DynamicResource CategoryHeaderBrush}" CornerRadius="6" Padding="10,7" Margin="0,4,0,2">
+                                <TextBlock Text="{Binding DisplayTitle}" FontWeight="Bold" FontSize="14"
+                                           Foreground="{DynamicResource CategoryHeaderTextBrush}" />
+                            </Border>
+                            <HierarchicalDataTemplate.ItemTemplate>
+                                <!-- Level 2: a group (name, size, or hash) with its file count. Normal text. -->
+                                <HierarchicalDataTemplate ItemsSource="{Binding Files}">
+                                    <TextBlock Text="{Binding DisplayTitle}" FontWeight="Normal" Margin="0,3,0,3" />
+                                    <HierarchicalDataTemplate.ItemTemplate>
+                                        <!-- Level 3: detail information for each file. Normal text, no header color. -->
+                                        <DataTemplate>
+                                            <Grid Margin="0,3,0,3">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="300" />
+                                                    <ColumnDefinition Width="120" />
+                                                    <ColumnDefinition Width="80" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Button Grid.Column="0" Content="{Binding FullName}" Style="{StaticResource LinkButton}"
+                                                        ToolTip="Click to preview" Click="FileName_Click" Margin="0,0,12,0" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Size, StringFormat={}{0:N0} bytes}"
+                                                           TextAlignment="Right" Margin="0,0,12,0" />
+                                                <TextBlock Grid.Column="2" Text="{Binding FileType}"
+                                                           HorizontalAlignment="Center" Margin="0,0,12,0" />
+                                                <TextBlock Grid.Column="3" Text="{Binding Location}" Style="{StaticResource MutedText}"
+                                                           TextTrimming="CharacterEllipsis" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </HierarchicalDataTemplate.ItemTemplate>
+                                </HierarchicalDataTemplate>
+                            </HierarchicalDataTemplate.ItemTemplate>
+                        </HierarchicalDataTemplate>
+                    </TreeView.ItemTemplate>
+
+                    <TreeView.ItemContainerStyle>
+                        <Style TargetType="TreeViewItem">
+                            <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+                        </Style>
+                    </TreeView.ItemContainerStyle>
+                </TreeView>
+            </DockPanel>
+        </Border>
+
+        <!-- Status bar -->
+        <Border Grid.Row="5" Margin="0,16,0,0" Padding="12,8" Background="{DynamicResource CardBrush}"
+                BorderBrush="{DynamicResource BorderLineBrush}" BorderThickness="1" CornerRadius="8">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding ProgressText}" Style="{StaticResource MutedText}" Margin="12,0,0,0" />
+                <ProgressBar DockPanel.Dock="Right" Width="160" Height="8" Margin="12,0,0,0"
+                             IsIndeterminate="True" Visibility="{Binding IsScanning, Converter={StaticResource BoolToVisibility}}" />
+                <TextBlock Text="{Binding Status}" VerticalAlignment="Center" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

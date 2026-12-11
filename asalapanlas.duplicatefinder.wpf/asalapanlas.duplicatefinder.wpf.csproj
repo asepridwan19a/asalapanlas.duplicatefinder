@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Asalapanlas.DuplicateFinder.Wpf</RootNamespace>
+    <AssemblyName>ASalapanlas.DuplicateFinder</AssemblyName>
+    <Product>ASalapanlas DuplicateFinder</Product>
+    <Company>ASalapanlas</Company>
+    <Description>Find and manage duplicate files</Description>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\asalapanlas.duplicatefinder.shared\asalapanlas.duplicatefinder.shared.csproj" />
+    <ProjectReference Include="..\asalapanlas.duplicatefinder.application\asalapanlas.duplicatefinder.application.csproj" />
+    <ProjectReference Include="..\asalapanlas.duplicatefinder.infrastructure\asalapanlas.duplicatefinder.infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

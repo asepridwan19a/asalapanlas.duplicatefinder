@@ -3,4 +3,6 @@
   <Project Path="asalapanlas.duplicatefinder.application/asalapanlas.duplicatefinder.application.csproj" />
   <Project Path="asalapanlas.duplicatefinder.infrastructure/asalapanlas.duplicatefinder.infrastructure.csproj" />
   <Project Path="asalapanlas.duplicatefinder.shared/asalapanlas.duplicatefinder.shared.csproj" />
+  <Project Path="asalapanlas.duplicatefinder.tests/asalapanlas.duplicatefinder.tests.csproj" />
+  <Project Path="asalapanlas.duplicatefinder.wpf/asalapanlas.duplicatefinder.wpf.csproj" />
 </Solution>
