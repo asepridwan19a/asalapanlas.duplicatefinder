@@ -1,37 +1,24 @@
 ---
 name: commit
-description: Review pending git changes, split them by concern, and create commits using the project's message format. Use when the user asks to commit changes, or runs /commit with an optional note.
+description: "Review pending git changes, split them by concern, and create commits using the project's message format. Use when the user asks to commit changes, or runs /commit with an optional note."
+disable-model-invocation: true
 ---
-
-# Commit
-
 1. Run `git status --short` and `git --no-pager diff --stat`. Read the full diff only where intent is unclear.
-2. If secrets or credentials appear in the changes (`appsettings.Local.json`, `local.settings.json`, connection strings, `Jwt:SigningKey` values, exchange API key or secret, Key Vault secret values, `.env`), stop and warn the user. Do not commit.
-3. Unrelated changes must be split into separate commits by concern.
-4. Write the message in English, imperative mood, using this format:
+2. If secrets or credentials appear in the changes (connection strings, API keys, `.env`, `appsettings*.json` with secrets), stop and warn the user. Do not commit.
+3. Unrelated changes -> split into separate commits by concern.
+4. Message (English, imperative): `<type>(<scope>): <summary <=72 chars>`, then exactly one blank line, then the body.
+   Types: feat, fix, refactor, perf, test, docs, style, chore, build, ci.
+   Scopes: console, wpf, app, infra, shared, tests, docs, ci.
+   Body: one `- ` item per change, short, imperative, no file lists, no code.
+   Layout:
+   ```text
+   fix(infra): skip reparse points during folder scan
 
+   - Ignore symbolic links and junctions in the scanner
+   - Add a test for a junction loop
    ```
-   <type>(<scope>): <summary <= 72 chars>
+   **Trailers are forbidden**: no `Co-authored-by`, `Signed-off-by`, `Author:`, name, or email line, and never `git commit -s`. The last line is always a `- ` item.
+   Write the message to a temp file and use `git commit -F <file>` so the blank line is preserved. Delete the temp file afterwards.
+5. `git add` relevant files, then `git commit`. Do not push unless asked.
 
-   - <change description>
-   - <change description>
-   ```
-
-   - Types: feat, fix, refactor, perf, test, docs, style, chore, build, ci, security.
-   - Scopes: api, function, app, infra, exchange, shared, maui, tests, db, docs, deploy, tools, ci.
-   - Body: one `- ` item per change. Keep each item short (about 72 chars or less), imperative, with no file lists, no code, and no rationale paragraphs.
-   - Exactly one blank line between the title and the body. The last line is always a `- ` item.
-   - Trailers are forbidden. Do not add `Co-authored-by`, `Signed-off-by`, `Author:`, or name or email lines. Do not use `git commit -s`.
-   - Write the message to a temp file (UTF-8 without BOM) and run `git commit -F <file>` so the blank line is preserved. Delete the temp file afterwards.
-5. Run `git add` for the relevant files, then `git commit`. Do not push unless the user asks.
-
-If the user adds a note after the command (for example `/commit fix login retry`), use it as context for the message.
-
-## Example
-
-```
-fix(api): reject zero order quantity
-
-- Validate quantity > 0 in the order service
-- Add a validation test for zero quantity
-```
+Use any note the user gave with the command (e.g. `/commit fix login retry`) as context for the message.
