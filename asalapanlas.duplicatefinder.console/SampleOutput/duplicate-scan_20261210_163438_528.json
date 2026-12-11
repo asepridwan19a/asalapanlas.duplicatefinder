@@ -1,0 +1,364 @@
+{
+  "summary": {
+    "total_files": 23,
+    "total_duplicate_by_name": 6,
+    "total_duplicate_by_size": 9,
+    "total_duplicate_exact": 6,
+    "total_duplicate_groups_by_name": 5,
+    "total_duplicate_groups_by_size": 9,
+    "total_duplicate_groups_exact": 6
+  },
+  "duplicate_names": [
+    {
+      "file_name": ".gitignore",
+      "files": [
+        {
+          "full_name": ".gitignore",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Backup\\.gitignore",
+          "size": 10,
+          "file_type": "gitignore"
+        },
+        {
+          "full_name": ".gitignore",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Documents\\.gitignore",
+          "size": 10,
+          "file_type": "gitignore"
+        }
+      ]
+    },
+    {
+      "file_name": "data",
+      "files": [
+        {
+          "full_name": "data.csv",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Backup\\Archive\\data.csv",
+          "size": 14,
+          "file_type": "csv"
+        },
+        {
+          "full_name": "data.csv",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Documents\\data.csv",
+          "size": 14,
+          "file_type": "csv"
+        }
+      ]
+    },
+    {
+      "file_name": "photo",
+      "files": [
+        {
+          "full_name": "photo.jpg",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Images\\photo.jpg",
+          "size": 2580,
+          "file_type": "jpg"
+        },
+        {
+          "full_name": "photo.png",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Images\\photo.png",
+          "size": 1822,
+          "file_type": "png"
+        }
+      ]
+    },
+    {
+      "file_name": "photo_copy",
+      "files": [
+        {
+          "full_name": "photo_copy.png",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Images\\Backup\\photo_copy.png",
+          "size": 1822,
+          "file_type": "png"
+        },
+        {
+          "full_name": "photo_copy.jpg",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Images\\Renamed\\photo_copy.jpg",
+          "size": 2580,
+          "file_type": "jpg"
+        }
+      ]
+    },
+    {
+      "file_name": "report",
+      "files": [
+        {
+          "full_name": "report.pdf",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Backup\\report.pdf",
+          "size": 21,
+          "file_type": "pdf"
+        },
+        {
+          "full_name": "Report.docx",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Documents\\Archive\\Report.docx",
+          "size": 21,
+          "file_type": "docx"
+        },
+        {
+          "full_name": "report.txt",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Documents\\report.txt",
+          "size": 17,
+          "file_type": "txt"
+        }
+      ]
+    }
+  ],
+  "duplicate_sizes": [
+    {
+      "size": 0,
+      "files": [
+        {
+          "full_name": "empty_a.txt",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Empty\\empty_a.txt",
+          "size": 0,
+          "file_type": "txt"
+        },
+        {
+          "full_name": "empty_b.log",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Empty\\empty_b.log",
+          "size": 0,
+          "file_type": "log"
+        }
+      ]
+    },
+    {
+      "size": 8,
+      "files": [
+        {
+          "full_name": "notes_a.txt",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Documents\\notes_a.txt",
+          "size": 8,
+          "file_type": "txt"
+        },
+        {
+          "full_name": "notes_b.txt",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Documents\\notes_b.txt",
+          "size": 8,
+          "file_type": "txt"
+        }
+      ]
+    },
+    {
+      "size": 10,
+      "files": [
+        {
+          "full_name": ".gitignore",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Backup\\.gitignore",
+          "size": 10,
+          "file_type": "gitignore"
+        },
+        {
+          "full_name": ".gitignore",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Documents\\.gitignore",
+          "size": 10,
+          "file_type": "gitignore"
+        }
+      ]
+    },
+    {
+      "size": 14,
+      "files": [
+        {
+          "full_name": "data.csv",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Backup\\Archive\\data.csv",
+          "size": 14,
+          "file_type": "csv"
+        },
+        {
+          "full_name": "data.csv",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Documents\\data.csv",
+          "size": 14,
+          "file_type": "csv"
+        }
+      ]
+    },
+    {
+      "size": 21,
+      "files": [
+        {
+          "full_name": "report.pdf",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Backup\\report.pdf",
+          "size": 21,
+          "file_type": "pdf"
+        },
+        {
+          "full_name": "Report.docx",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Documents\\Archive\\Report.docx",
+          "size": 21,
+          "file_type": "docx"
+        }
+      ]
+    },
+    {
+      "size": 26,
+      "files": [
+        {
+          "full_name": "memo_copy.txt",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Backup\\2024\\memo_copy.txt",
+          "size": 26,
+          "file_type": "txt"
+        },
+        {
+          "full_name": "memo.txt",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Documents\\memo.txt",
+          "size": 26,
+          "file_type": "txt"
+        }
+      ]
+    },
+    {
+      "size": 1822,
+      "files": [
+        {
+          "full_name": "photo_copy.png",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Images\\Backup\\photo_copy.png",
+          "size": 1822,
+          "file_type": "png"
+        },
+        {
+          "full_name": "photo.png",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Images\\photo.png",
+          "size": 1822,
+          "file_type": "png"
+        }
+      ]
+    },
+    {
+      "size": 2580,
+      "files": [
+        {
+          "full_name": "photo.jpg",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Images\\photo.jpg",
+          "size": 2580,
+          "file_type": "jpg"
+        },
+        {
+          "full_name": "photo_copy.jpg",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Images\\Renamed\\photo_copy.jpg",
+          "size": 2580,
+          "file_type": "jpg"
+        }
+      ]
+    },
+    {
+      "size": 40054,
+      "files": [
+        {
+          "full_name": "color_blue.bmp",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Images\\color_blue.bmp",
+          "size": 40054,
+          "file_type": "bmp"
+        },
+        {
+          "full_name": "color_red.bmp",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Images\\color_red.bmp",
+          "size": 40054,
+          "file_type": "bmp"
+        }
+      ]
+    }
+  ],
+  "duplicate_exact": [
+    {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files": [
+        {
+          "full_name": "empty_a.txt",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Empty\\empty_a.txt",
+          "size": 0,
+          "file_type": "txt"
+        },
+        {
+          "full_name": "empty_b.log",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Empty\\empty_b.log",
+          "size": 0,
+          "file_type": "log"
+        }
+      ]
+    },
+    {
+      "hash": "6c5082c7e6de3e350189c67a1aacf757485ecc26e0a3cf96683528565f3e5f12",
+      "files": [
+        {
+          "full_name": ".gitignore",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Backup\\.gitignore",
+          "size": 10,
+          "file_type": "gitignore"
+        },
+        {
+          "full_name": ".gitignore",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Documents\\.gitignore",
+          "size": 10,
+          "file_type": "gitignore"
+        }
+      ]
+    },
+    {
+      "hash": "aefcf6c701b0fd447ad153ca0bad8afab0c2aec74c5e5a33131bec00a6092aa4",
+      "files": [
+        {
+          "full_name": "data.csv",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Backup\\Archive\\data.csv",
+          "size": 14,
+          "file_type": "csv"
+        },
+        {
+          "full_name": "data.csv",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Documents\\data.csv",
+          "size": 14,
+          "file_type": "csv"
+        }
+      ]
+    },
+    {
+      "hash": "1afdc07175700013cadd67b9ea927cbff1936e6a0bf79da0557a1f028984c53a",
+      "files": [
+        {
+          "full_name": "memo_copy.txt",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Backup\\2024\\memo_copy.txt",
+          "size": 26,
+          "file_type": "txt"
+        },
+        {
+          "full_name": "memo.txt",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Documents\\memo.txt",
+          "size": 26,
+          "file_type": "txt"
+        }
+      ]
+    },
+    {
+      "hash": "42a1b5b00fe1334edf07a1919a6a242cbee9c3888fa9b6711a0497c3fa118451",
+      "files": [
+        {
+          "full_name": "photo_copy.png",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Images\\Backup\\photo_copy.png",
+          "size": 1822,
+          "file_type": "png"
+        },
+        {
+          "full_name": "photo.png",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Images\\photo.png",
+          "size": 1822,
+          "file_type": "png"
+        }
+      ]
+    },
+    {
+      "hash": "3caaf74208093f1c69bac745f2de6bddf72d97292102dc9a7a752f047e56154d",
+      "files": [
+        {
+          "full_name": "photo.jpg",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Images\\photo.jpg",
+          "size": 2580,
+          "file_type": "jpg"
+        },
+        {
+          "full_name": "photo_copy.jpg",
+          "location": "D:\\Data\\Projects\\DuplicateFinder App\\asalapanlas.duplicatefinder\\asalapanlas.duplicatefinder.console\\SampleData\\Images\\Renamed\\photo_copy.jpg",
+          "size": 2580,
+          "file_type": "jpg"
+        }
+      ]
+    }
+  ],
+  "scan_errors": []
+}
