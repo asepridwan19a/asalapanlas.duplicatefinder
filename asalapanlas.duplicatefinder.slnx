@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="asalapanlas.duplicatefinder.console/asalapanlas.duplicatefinder.console.csproj" />
+  <Project Path="asalapanlas.duplicatefinder.application/asalapanlas.duplicatefinder.application.csproj" />
+  <Project Path="asalapanlas.duplicatefinder.infrastructure/asalapanlas.duplicatefinder.infrastructure.csproj" />
+  <Project Path="asalapanlas.duplicatefinder.shared/asalapanlas.duplicatefinder.shared.csproj" />
+</Solution>

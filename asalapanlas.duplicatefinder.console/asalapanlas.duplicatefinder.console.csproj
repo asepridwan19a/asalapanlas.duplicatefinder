@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\asalapanlas.duplicatefinder.shared\asalapanlas.duplicatefinder.shared.csproj" />
+    <ProjectReference Include="..\asalapanlas.duplicatefinder.application\asalapanlas.duplicatefinder.application.csproj" />
+    <ProjectReference Include="..\asalapanlas.duplicatefinder.infrastructure\asalapanlas.duplicatefinder.infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
