@@ -101,7 +101,7 @@
             </Border>
             <Border Grid.Column="2" Style="{StaticResource CardStyle}" Margin="8,0,8,0">
                 <StackPanel>
-                    <TextBlock Text="Duplicate Files" Style="{StaticResource MutedText}" />
+                    <TextBlock Text="Extra Copies" Style="{StaticResource MutedText}" ToolTip="Salinan tambahan yang bisa dihapus tanpa kehilangan file" />
                     <TextBlock Text="{Binding DuplicateFiles, StringFormat={}{0:N0}}" FontSize="22" FontWeight="SemiBold" />
                 </StackPanel>
             </Border>
