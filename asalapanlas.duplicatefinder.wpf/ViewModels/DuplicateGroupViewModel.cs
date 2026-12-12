@@ -26,7 +26,7 @@ public sealed partial class DuplicateGroupViewModel : ObservableObject
     public int FileCount => Files.Count;
 
     /// <summary>Header text: label, visible file count, and total size of the visible files in megabytes.</summary>
-    public string DisplayTitle => $"{Label} : {FileCount} files - {SizeFormatter.FormatTotal(Files.Sum(f => f.Size))}";
+    public string DisplayTitle => $"{Label} : {FileCount:N0} files - {SizeFormatter.FormatTotal(Files.Sum(f => f.Size))}";
 
     public void ApplyFilter(Func<FileInfoModel, bool> predicate)
     {

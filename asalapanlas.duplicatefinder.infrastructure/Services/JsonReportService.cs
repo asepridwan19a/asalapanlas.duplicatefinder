@@ -9,7 +9,8 @@ public sealed class JsonReportService : IJsonReportService
 {
     private static readonly JsonSerializerOptions SerializerOptions = new()
     {
-        WriteIndented = true,
+        // Compact output keeps report files small; indentation adds whitespace to every node.
+        WriteIndented = false,
         // Keeps non-ASCII file names readable; safe because the output is a file, not HTML.
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
     };

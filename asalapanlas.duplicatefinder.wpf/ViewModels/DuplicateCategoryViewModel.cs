@@ -28,7 +28,7 @@ public sealed partial class DuplicateCategoryViewModel : ObservableObject
 
     public int FileCount => Groups.Sum(g => g.FileCount);
 
-    public string DisplayTitle => $"By {Name} : {FileCount} files - {SizeFormatter.FormatTotal(TotalBytes)} total";
+    public string DisplayTitle => $"By {Name} : {FileCount:N0} files - {SizeFormatter.FormatTotal(TotalBytes)} total";
 
     private long TotalBytes => Groups.Sum(g => g.Files.Sum(f => f.Size));
 
