@@ -122,10 +122,12 @@ public sealed class ConsoleDisplay
 
         Console.WriteLine();
         Console.WriteLine("=== Search Result Summary ===");
+        // Headline figures use SHA-256 exact matches, the same numbers the WPF summary cards show.
         Console.WriteLine($"Total files scanned           : {s.TotalFiles:N0}");
-        Console.WriteLine($"Duplicates by name            : {s.TotalDuplicateByName:N0} extra file(s) in {s.TotalDuplicateGroupsByName:N0} group(s)");
-        Console.WriteLine($"Duplicates by size            : {s.TotalDuplicateBySize:N0} extra file(s) in {s.TotalDuplicateGroupsBySize:N0} group(s)");
-        Console.WriteLine($"Exact duplicates (SHA-256)    : {s.TotalDuplicateExact:N0} extra file(s) in {s.TotalDuplicateGroupsExact:N0} group(s)");
+        Console.WriteLine($"Duplicate groups (SHA-256)    : {s.HeadlineGroups:N0}");
+        Console.WriteLine($"Extra copies (SHA-256)        : {s.HeadlineExtraCopies:N0} file(s) can be removed");
+        Console.WriteLine($"Candidates by name            : {s.TotalDuplicateByName:N0} extra file(s) in {s.TotalDuplicateGroupsByName:N0} group(s)");
+        Console.WriteLine($"Candidates by size            : {s.TotalDuplicateBySize:N0} extra file(s) in {s.TotalDuplicateGroupsBySize:N0} group(s)");
         Console.WriteLine($"Items that could not be read  : {result.ScanErrors.Count:N0}");
         Console.WriteLine($"JSON report saved to          : {reportPath}");
     }

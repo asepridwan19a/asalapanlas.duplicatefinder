@@ -267,9 +267,8 @@ public sealed partial class MainViewModel : ObservableObject
         _lastResult = result;
         SourceLabel = source;
         TotalFiles = result.Summary.TotalFiles;
-        // By Exact (SHA-256) is the only criterion that proves identical content, so it drives the summary.
-        DuplicateGroups = result.Summary.TotalDuplicateGroupsExact;
-        DuplicateFiles = result.Summary.TotalDuplicateExact;
+        DuplicateGroups = result.Summary.HeadlineGroups;
+        DuplicateFiles = result.Summary.HeadlineExtraCopies;
         UnreadableItems = result.ScanErrors.Count;
         ScanDuration = duration is { } d ? $"{d.TotalSeconds:0.0} s" : "-";
 
