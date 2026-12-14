@@ -34,26 +34,6 @@ public partial class MainWindow : Window
     // Reset closes every window opened from the results, such as file previews.
     private void OnResetRequested(object? sender, EventArgs e) => _previews.CloseAll();
 
-    private void ExpandAll_Click(object sender, RoutedEventArgs e) => SetAllExpanded(true);
-
-    private void CollapseAll_Click(object sender, RoutedEventArgs e) => SetAllExpanded(false);
-
-    // Expand/Collapse applies to the category level and to the group level under it.
-    private void SetAllExpanded(bool expanded)
-    {
-        if (DataContext is MainViewModel vm)
-        {
-            foreach (var category in vm.Categories)
-            {
-                category.IsExpanded = expanded;
-                foreach (var group in category.Groups)
-                {
-                    group.IsExpanded = expanded;
-                }
-            }
-        }
-    }
-
     // Opens the preview for the file whose name was clicked. The file is taken from the row's DataContext.
     private void FileName_Click(object sender, RoutedEventArgs e)
     {

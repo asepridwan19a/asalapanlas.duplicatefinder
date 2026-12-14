@@ -1,4 +1,6 @@
+using System.Globalization;
 using System.Windows;
+using System.Windows.Markup;
 using Asalapanlas.DuplicateFinder.Application.Interfaces;
 using Asalapanlas.DuplicateFinder.Infrastructure.Services;
 using Asalapanlas.DuplicateFinder.Wpf.Services;
@@ -15,6 +17,12 @@ public partial class App : System.Windows.Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+
+        // XAML StringFormat uses the element's Language (en-US by default). Set it to the system culture so
+        // numbers in XAML use the same separators as the numbers built in code.
+        FrameworkElement.LanguageProperty.OverrideMetadata(
+            typeof(FrameworkElement),
+            new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag)));
 
         DispatcherUnhandledException += (_, args) =>
         {
