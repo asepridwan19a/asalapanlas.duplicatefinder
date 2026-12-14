@@ -59,6 +59,22 @@ public sealed class JsonReportServiceTests : IDisposable
         await Assert.ThrowsAsync<InvalidDataException>(() => _service.LoadAsync(path, CancellationToken.None));
     }
 
+    [Fact]
+    public void Headline_UsesExactMatchesOnly()
+    {
+        var summary = new ScanSummary(
+            TotalFiles: 10,
+            TotalDuplicateByName: 5,
+            TotalDuplicateBySize: 7,
+            TotalDuplicateExact: 2,
+            TotalDuplicateGroupsByName: 3,
+            TotalDuplicateGroupsBySize: 4,
+            TotalDuplicateGroupsExact: 1);
+
+        Assert.Equal(1, summary.HeadlineGroups);
+        Assert.Equal(2, summary.HeadlineExtraCopies);
+    }
+
     private static ScanResult SampleResult()
     {
         var files = new List<FileInfoModel>

@@ -132,8 +132,8 @@
 
                 <!-- Toolbar: Expand All, Collapse All, search, and extension filter on one line, left-aligned -->
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
-                    <Button Content="Expand All" Style="{StaticResource SecondaryButton}" Click="ExpandAll_Click" Padding="12,5" Margin="0,0,8,0" />
-                    <Button Content="Collapse All" Style="{StaticResource SecondaryButton}" Click="CollapseAll_Click" Padding="12,5" Margin="0,0,12,0" />
+                    <Button Content="Expand All" Style="{StaticResource SecondaryButton}" Command="{Binding ExpandAllCommand}" Padding="12,5" Margin="0,0,8,0" />
+                    <Button Content="Collapse All" Style="{StaticResource SecondaryButton}" Command="{Binding CollapseAllCommand}" Padding="12,5" Margin="0,0,12,0" />
                     <TextBox Width="260" Padding="8,5" Margin="0,0,12,0"
                              Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
                              ToolTip="Search by file name or path" />
@@ -159,51 +159,62 @@
                                 <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8" Style="{StaticResource MutedText}"
                            Text="No duplicate files found." Visibility="{Binding ShowNoDuplicates, Converter={StaticResource BoolToVisibility}}" />
 
-                <TreeView x:Name="ResultTree" ItemsSource="{Binding Categories}" BorderThickness="0" Background="Transparent"
-                          ScrollViewer.HorizontalScrollBarVisibility="Auto">
-                    <TreeView.ItemTemplate>
-                        <!-- Level 1: category header (By Name / By Size / By Exact), bold with its own color. -->
-                        <HierarchicalDataTemplate ItemsSource="{Binding Groups}">
+                <!-- Flat, virtualized list. Recycling reuses a small pool of item containers while scrolling,
+                     so only rows near the viewport create UI elements. -->
+                <ListBox ItemsSource="{Binding Rows}" BorderThickness="0" Background="Transparent"
+                         HorizontalContentAlignment="Stretch" Focusable="False"
+                         ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                         VirtualizingPanel.IsVirtualizing="True"
+                         VirtualizingPanel.VirtualizationMode="Recycling"
+                         ScrollViewer.IsDeferredScrollingEnabled="True">
+                    <ListBox.Resources>
+                        <!-- Level 1: category header (By Name / By Size / By Exact). Click to expand or collapse. -->
+                        <DataTemplate DataType="{x:Type vmgroup:DuplicateCategoryViewModel}">
                             <Border Background="{DynamicResource CategoryHeaderBrush}" CornerRadius="6" Padding="10,7" Margin="0,4,0,2">
-                                <TextBlock Text="{Binding DisplayTitle}" FontWeight="Bold" FontSize="14"
-                                           Foreground="{DynamicResource CategoryHeaderTextBrush}" />
+                                <Border.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding ToggleCommand}" />
+                                </Border.InputBindings>
+                                <TextBlock FontWeight="Bold" FontSize="14" Foreground="{DynamicResource CategoryHeaderTextBrush}">
+                                    <Run Text="{Binding Marker, Mode=OneWay}" />
+                                    <Run Text=" " />
+                                    <Run Text="{Binding DisplayTitle, Mode=OneWay}" />
+                                </TextBlock>
                             </Border>
-                            <HierarchicalDataTemplate.ItemTemplate>
-                                <!-- Level 2: a group (name, size, or hash) with its file count. Normal text. -->
-                                <HierarchicalDataTemplate ItemsSource="{Binding Files}">
-                                    <TextBlock Text="{Binding DisplayTitle}" FontWeight="Normal" Margin="0,3,0,3" />
-                                    <HierarchicalDataTemplate.ItemTemplate>
-                                        <!-- Level 3: detail information for each file. Normal text, no header color. -->
-                                        <DataTemplate>
-                                            <Grid Margin="0,3,0,3">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="300" />
-                                                    <ColumnDefinition Width="120" />
-                                                    <ColumnDefinition Width="80" />
-                                                    <ColumnDefinition Width="*" />
-                                                </Grid.ColumnDefinitions>
-                                                <Button Grid.Column="0" Content="{Binding FullName}" Style="{StaticResource LinkButton}"
-                                                        ToolTip="Click to preview" Click="FileName_Click" Margin="0,0,12,0" />
-                                                <TextBlock Grid.Column="1" Text="{Binding Size, StringFormat={}{0:N0} bytes}"
-                                                           TextAlignment="Right" Margin="0,0,12,0" />
-                                                <TextBlock Grid.Column="2" Text="{Binding FileType}"
-                                                           HorizontalAlignment="Center" Margin="0,0,12,0" />
-                                                <TextBlock Grid.Column="3" Text="{Binding Location}" Style="{StaticResource MutedText}"
-                                                           TextTrimming="CharacterEllipsis" />
-                                            </Grid>
-                                        </DataTemplate>
-                                    </HierarchicalDataTemplate.ItemTemplate>
-                                </HierarchicalDataTemplate>
-                            </HierarchicalDataTemplate.ItemTemplate>
-                        </HierarchicalDataTemplate>
-                    </TreeView.ItemTemplate>
+                        </DataTemplate>
 
-                    <TreeView.ItemContainerStyle>
-                        <Style TargetType="TreeViewItem">
-                            <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
-                        </Style>
-                    </TreeView.ItemContainerStyle>
-                </TreeView>
+                        <!-- Level 2: a group (name, size, or hash) with its file count. Indented under its category. -->
+                        <DataTemplate DataType="{x:Type vmgroup:DuplicateGroupViewModel}">
+                            <TextBlock Margin="20,3,0,3" FontWeight="Normal">
+                                <TextBlock.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" Command="{Binding ToggleCommand}" />
+                                </TextBlock.InputBindings>
+                                <Run Text="{Binding Marker, Mode=OneWay}" />
+                                <Run Text=" " />
+                                <Run Text="{Binding DisplayTitle, Mode=OneWay}" />
+                            </TextBlock>
+                        </DataTemplate>
+
+                        <!-- Level 3: detail information for each file. Aligned with the column header. -->
+                        <DataTemplate DataType="{x:Type shared:FileInfoModel}">
+                            <Grid Margin="40,3,0,3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="300" />
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="80" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0" Content="{Binding FullName}" Style="{StaticResource LinkButton}"
+                                        ToolTip="Click to preview" Click="FileName_Click" Margin="0,0,12,0" />
+                                <TextBlock Grid.Column="1" Text="{Binding Size, StringFormat={}{0:N0} bytes}"
+                                           TextAlignment="Right" Margin="0,0,12,0" />
+                                <TextBlock Grid.Column="2" Text="{Binding FileType}"
+                                           HorizontalAlignment="Center" Margin="0,0,12,0" />
+                                <TextBlock Grid.Column="3" Text="{Binding Location}" Style="{StaticResource MutedText}"
+                                           TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.Resources>
+                </ListBox>
             </DockPanel>
         </Border>
 

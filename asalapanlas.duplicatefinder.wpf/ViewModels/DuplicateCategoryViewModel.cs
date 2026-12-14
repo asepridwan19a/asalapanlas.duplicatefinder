@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using Asalapanlas.DuplicateFinder.Shared.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace Asalapanlas.DuplicateFinder.Wpf.ViewModels;
 
@@ -24,13 +25,30 @@ public sealed partial class DuplicateCategoryViewModel : ObservableObject
 
     public string Name { get; }
 
+    public string Marker => IsExpanded ? "▼" : "▶";
+
+    /// <summary>Every group in this category, including groups hidden by the current filter.</summary>
+    public IReadOnlyList<DuplicateGroupViewModel> AllGroups => _allGroups;
+
     public ObservableCollection<DuplicateGroupViewModel> Groups { get; } = new();
+
+    /// <summary>Raised when IsExpanded changes, so the owner can rebuild the flat row list.</summary>
+    public event EventHandler? ExpandedChanged;
 
     public int FileCount => Groups.Sum(g => g.FileCount);
 
-    public string DisplayTitle => $"By {Name} : {FileCount:N0} files - {SizeFormatter.FormatTotal(TotalBytes)} total";
+    public string DisplayTitle => $"By {Name} : {FileCount:N0} files ({Groups.Count:N0} groups) - {SizeFormatter.FormatTotal(TotalBytes)} total";
 
     private long TotalBytes => Groups.Sum(g => g.Files.Sum(f => f.Size));
+
+    [RelayCommand]
+    private void Toggle() => IsExpanded = !IsExpanded;
+
+    partial void OnIsExpandedChanged(bool value)
+    {
+        OnPropertyChanged(nameof(Marker));
+        ExpandedChanged?.Invoke(this, EventArgs.Empty);
+    }
 
     public void ApplyFilter(Func<FileInfoModel, bool> predicate)
     {

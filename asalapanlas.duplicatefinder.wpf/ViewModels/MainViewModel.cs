@@ -22,6 +22,7 @@ public sealed partial class MainViewModel : ObservableObject
     private CancellationTokenSource? _scanCts;
     private ScanResult? _lastResult;
     private bool _suppressFilter;
+    private bool _suppressRowRebuild;
 
     public MainViewModel(IDuplicateFinderService finder, IJsonReportService reportService, IFileDialogService dialogs, ThemeService theme)
     {
@@ -38,6 +39,12 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     public ObservableCollection<DuplicateCategoryViewModel> Categories { get; } = new();
+
+    /// <summary>
+    /// Flat list of visible rows (category, group, file) for the results ListBox. Only expanded groups contribute
+    /// their files, and the ListBox virtualizes this list, so the UI never holds rows that are off screen.
+    /// </summary>
+    public List<object> Rows { get; private set; } = new();
 
     /// <summary>Raised when Reset runs, so the view can close windows it opened (for example, file previews).</summary>
     public event EventHandler? ResetRequested;
@@ -260,9 +267,8 @@ public sealed partial class MainViewModel : ObservableObject
         _lastResult = result;
         SourceLabel = source;
         TotalFiles = result.Summary.TotalFiles;
-        // By Exact (SHA-256) is the only criterion that proves identical content, so it drives the summary.
-        DuplicateGroups = result.Summary.TotalDuplicateGroupsExact;
-        DuplicateFiles = result.Summary.TotalDuplicateExact;
+        DuplicateGroups = result.Summary.HeadlineGroups;
+        DuplicateFiles = result.Summary.HeadlineExtraCopies;
         UnreadableItems = result.ScanErrors.Count;
         ScanDuration = duration is { } d ? $"{d.TotalSeconds:0.0} s" : "-";
 
@@ -298,6 +304,15 @@ public sealed partial class MainViewModel : ObservableObject
         _allCategories.Add(new DuplicateCategoryViewModel("Size", bySize));
         _allCategories.Add(new DuplicateCategoryViewModel("Exact", byExact));
 
+        foreach (var category in _allCategories)
+        {
+            category.ExpandedChanged += OnExpandedChanged;
+            foreach (var group in category.AllGroups)
+            {
+                group.ExpandedChanged += OnExpandedChanged;
+            }
+        }
+
         ApplyFilters();
     }
     /// <summary>
@@ -329,7 +344,72 @@ public sealed partial class MainViewModel : ObservableObject
                 Categories.Add(category);
             }
         }
+
+        RebuildRows();
     }
+
+    [RelayCommand]
+    private void ExpandAll() => SetAllExpanded(true);
+
+    [RelayCommand]
+    private void CollapseAll() => SetAllExpanded(false);
+
+    // Changes many groups at once, so the row list is rebuilt a single time at the end.
+    private void SetAllExpanded(bool expanded)
+    {
+        _suppressRowRebuild = true;
+        try
+        {
+            foreach (var category in Categories)
+            {
+                category.IsExpanded = expanded;
+                foreach (var group in category.Groups)
+                {
+                    group.IsExpanded = expanded;
+                }
+            }
+        }
+        finally
+        {
+            _suppressRowRebuild = false;
+        }
+
+        RebuildRows();
+    }
+
+    private void OnExpandedChanged(object? sender, EventArgs e)
+    {
+        if (!_suppressRowRebuild)
+        {
+            RebuildRows();
+        }
+    }
+
+    private void RebuildRows()
+    {
+        var rows = new List<object>();
+        foreach (var category in Categories)
+        {
+            rows.Add(category);
+            if (!category.IsExpanded)
+            {
+                continue;
+            }
+
+            foreach (var group in category.Groups)
+            {
+                rows.Add(group);
+                if (group.IsExpanded)
+                {
+                    rows.AddRange(group.Files);
+                }
+            }
+        }
+
+        Rows = rows;
+        OnPropertyChanged(nameof(Rows));
+    }
+
     private static IEnumerable<FileInfoModel> AllFiles(ScanResult result)
         => result.DuplicateNames.SelectMany(g => g.Files)
             .Concat(result.DuplicateSizes.SelectMany(g => g.Files))
@@ -353,6 +433,7 @@ public sealed partial class MainViewModel : ObservableObject
         ExtensionFilters.Add(AllExtensions);
         _allCategories.Clear();
         Categories.Clear();
+        RebuildRows();
     }
 
     private static string? ValidateSourceFolder(string folder)
